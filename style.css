@@ -439,3 +439,12 @@ html { scrollbar-gutter: stable; }
   font-size: 0.75rem; line-height: 1.5;
 }
 .work-image:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+/* Colour transition between the studio and Originals */
+.page-veil { position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0; background: #101014; }
+.page-veil--to-light { background: #ffffff; animation: veil-in 500ms var(--ease) forwards; }
+.page-veil--leave { background: #101014; animation: veil-in 500ms var(--ease) forwards; }
+.page-veil--enter { background: #101014; opacity: 1; animation: veil-out 900ms var(--ease) 80ms forwards; }
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .page-veil { display: none; } }

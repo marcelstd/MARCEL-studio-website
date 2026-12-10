@@ -32,6 +32,7 @@
   </script>
 </head>
 <body>
+  <div class="page-veil" aria-hidden="true"></div>
   <dialog class="intro" id="intro" aria-label="Welcome to MARCEL studio">
     <div class="intro-curtain" aria-hidden="true"></div>
     <button class="intro-skip" type="button" autofocus>Enter the studio <span aria-hidden="true">↗</span></button>
@@ -384,6 +385,20 @@
         if (event.matches) showAll();
       });
       window.addEventListener('beforeprint', showAll);
+    })();
+  </script>
+  <script>
+    (() => {
+      // Colour transition into the light Originals page.
+      const veil = document.querySelector('.page-veil');
+      if (!veil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('a[href^="/originals"]').forEach((a) => a.addEventListener('click', (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        veil.className = 'page-veil page-veil--to-light';
+        setTimeout(() => { location.href = a.href; }, 520);
+      }));
+      addEventListener('pageshow', (e) => { if (e.persisted) veil.className = 'page-veil'; });
     })();
   </script>
 </body>

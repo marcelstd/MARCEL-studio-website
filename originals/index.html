@@ -22,6 +22,11 @@
   <link rel="canonical" href="https://marcelstd.com/originals/">
 </head>
 <body class="page-light">
+  <div class="page-veil page-veil--enter" aria-hidden="true"></div>
+  <script>
+    // Arriving from the studio, the fade to white has already played: skip the entrance fade.
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.querySelector('.page-veil').className = 'page-veil'; } catch (_) {}
+  </script>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -30,12 +35,8 @@
         MARCEL <span>studio</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="/#demoreel">Reel</a>
-        <a href="/#work">Work</a>
-        <a href="/#expertise">Expertise</a>
-        <a href="/#studio">The studio</a>
+        <a href="/">Home</a>
         <a class="is-current" href="/originals/" aria-current="page">Originals</a>
-        <a class="nav-contact" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
@@ -70,13 +71,6 @@
           </dl>
         </div>
       </div>
-    </section>
-
-    <section class="wrap reveal" aria-label="Presentation video">
-      <figure class="reel-figure">
-        <div class="o-player"><video controls playsinline preload="metadata" poster="/originals/assets/poster.jpg" src="/originals/assets/elevator-presentation.mp4"></video></div>
-        <figcaption class="reel-caption"><span>ELEVATOR · Project presentation, 49 s</span><span>Matte viewport renders, December 2026</span></figcaption>
-      </figure>
     </section>
 
     <section class="section wrap" id="deck" aria-labelledby="deck-title">
@@ -222,6 +216,23 @@
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.3 }).observe(track);
       play.textContent = playing ? 'Pause' : 'Play';
       mark();
+    })();
+  </script>
+  <script>
+    (() => {
+      // Colour transition: the dark studio fades into the light Originals page, and back.
+      const veil = document.querySelector('.page-veil');
+      if (!veil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.pathname.startsWith('/originals')) return;
+        e.preventDefault();
+        veil.className = 'page-veil page-veil--leave';
+        setTimeout(() => { location.href = url.href; }, 520);
+      });
+      addEventListener('pageshow', (e) => { if (e.persisted) veil.className = 'page-veil'; });
     })();
   </script>
 </body>
